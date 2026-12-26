@@ -18,15 +18,28 @@ main{position:relative;min-height:100svh;overflow:hidden;background:linear-gradi
 .bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(7px)}}
 .below{position:relative;margin-top:var(--h);padding:clamp(76px,13svh,130px) max(16px,calc((100vw - 1080px)/2)) 32px;display:grid;gap:26px}
 .below p{margin:0;max-width:46ch;font-size:clamp(18px,1.7vw,22px);line-height:1.4;text-wrap:pretty}
-nav{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:12px}
-nav a{display:grid;gap:2px;padding:16px 20px;border-radius:20px;color:var(--ink);text-decoration:none;background:#ffffff12;border:1px solid #ffffff26;transition:background .2s,transform .2s,border-color .2s}
-nav a:hover{background:#ffffff22;border-color:#ffffff4d;transform:translateY(-3px)}nav a:focus-visible{outline:3px solid #cdbbff;outline-offset:3px}
-nav b{font-weight:600;font-size:18px}nav span{color:var(--dim);font-size:15px}
-nav .main{background:linear-gradient(#c0a5ff,#9670ff);border-color:#d3c1ff;color:#160a30;box-shadow:0 14px 40px -14px #9670ff}nav .main:hover{background:linear-gradient(#ccb5ff,#a07dff)}nav .main span{color:#2a1558}
-@media(max-width:760px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav a:first-child,nav a:last-child{grid-column:1/-1}:root{--h:max(38svh,240px)}}
+nav{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+nav a{position:relative;isolation:isolate;display:grid;gap:2px;padding:16px 20px;border-radius:20px;color:var(--ink);text-decoration:none;background:#ffffff12;border:1px solid #ffffff26;transition:color .25s,transform .25s,border-color .25s,box-shadow .25s}
+nav a::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:linear-gradient(#c0a5ff,#9670ff);opacity:0;transition:opacity .25s}
+nav b{font-weight:600;font-size:18px}nav span{color:var(--dim);font-size:15px;transition:color .25s}
+nav .main,nav a:focus-visible{color:#160a30;border-color:#d3c1ff;box-shadow:0 14px 40px -14px #9670ff}nav .main::before,nav a:focus-visible::before{opacity:1}nav .main span,nav a:focus-visible span{color:#2a1558}
+nav:has(a:not(.main):focus-visible) .main{color:var(--ink);border-color:#ffffff26;box-shadow:none}nav:has(a:not(.main):focus-visible) .main::before{opacity:0}nav:has(a:not(.main):focus-visible) .main span{color:var(--dim)}
+nav a:focus-visible{outline:3px solid #cdbbff;outline-offset:3px}
+@media(hover:hover){nav a:hover{transform:translateY(-3px);color:#160a30;border-color:#d3c1ff;box-shadow:0 14px 40px -14px #9670ff}nav a:hover::before{opacity:1}nav a:hover span{color:#2a1558}
+nav:has(a:not(.main):hover) .main{color:var(--ink);border-color:#ffffff26;box-shadow:none}nav:has(a:not(.main):hover) .main::before{opacity:0}nav:has(a:not(.main):hover) .main span{color:var(--dim)}}
+#burger{position:absolute;z-index:2;top:18px;left:18px;width:48px;height:48px;padding:0;display:grid;place-content:center;gap:5px;border-radius:16px;border:1px solid #ffffff26;background:#ffffff12;cursor:pointer;transition:background .2s}
+#burger:hover{background:#ffffff26}#burger i{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .2s}
+#burger:has(+#menu:popover-open) i:nth-child(1){transform:translateY(7px) rotate(45deg)}#burger:has(+#menu:popover-open) i:nth-child(2){opacity:0}#burger:has(+#menu:popover-open) i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#menu{position:absolute;inset:76px auto auto 18px;margin:0;width:240px;padding:8px;border-radius:20px;border:1px solid #ffffff2e;background:#1b1236;color:var(--ink);box-shadow:0 24px 50px -16px #000}
+#menu a{display:grid;padding:12px 14px;border-radius:13px;color:inherit;text-decoration:none;transition:background .2s,color .2s}#menu b{font-weight:600}#menu span{color:var(--dim);font-size:15px}
+#menu a:hover,#menu a:focus-visible{background:linear-gradient(#c0a5ff,#9670ff);color:#160a30}#menu a:hover span,#menu a:focus-visible span{color:#2a1558}
+#burger:focus-visible,#menu a:focus-visible{outline:3px solid #cdbbff;outline-offset:2px}
+@media(max-width:760px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav a:first-child{grid-column:1/-1}:root{--h:max(38svh,240px)}}
 @media(max-width:400px){nav a{padding:14px 15px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style></head><body><main>
+<button id="burger" type="button" popovertarget="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+<div id="menu" popover><a href="/stitchcrate/"><b>Stitchcrate</b><span>Roblox clothing tool</span></a></div>
 <div class="stars"></div><div class="moon"></div>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">xan</h1>
 <svg class="scene" viewBox="0 0 1200 800" aria-hidden="true"><defs>
@@ -46,5 +59,5 @@ nav .main{background:linear-gradient(#c0a5ff,#9670ff);border-color:#d3c1ff;color
 <ellipse cx="1082" cy="458" rx="26" ry="5" fill="none" stroke="#cdbbff" stroke-width="2" opacity=".7"/>
 <g class="bob"><circle cx="1082" cy="454" r="9" fill="#fff"/><path d="M1073 454a9 9 0 0 0 18 0z" fill="#ff5f8f"/></g></svg>
 <div class="below"><p>Hey, I'm xan, a humble fischer. I've been on Roblox since 2016, I post on TikTok, and I built Stitchcrate, a tool for previewing Roblox clothing.</p>
-<nav aria-label="Links"><a class="main" href="https://discord.gg/79RbChfVYX"><b>Join the Discord</b><span>serial fischers</span></a><a href="https://tiktok.com/@xandurrs"><b>TikTok</b><span>@xandurrs</span></a><a href="https://www.roblox.com/users/7912039/profile"><b>Roblox</b><span>@xanathann</span></a><a href="/stitchcrate/"><b>Stitchcrate</b><span>Clothing tool</span></a></nav></div>
+<nav aria-label="Links"><a class="main" href="https://discord.gg/79RbChfVYX"><b>Join the Discord</b><span>serial fischers</span></a><a href="https://tiktok.com/@xandurrs"><b>TikTok</b><span>@xandurrs</span></a><a href="https://www.roblox.com/users/7912039/profile"><b>Roblox</b><span>@xanathann</span></a></nav></div>
 </main></body></html>
