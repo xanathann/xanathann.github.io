@@ -104,14 +104,14 @@ const make=(n,tag,box)=>Array.from({length:n},()=>{const e=document.createElemen
 const drops=make(90,'circle','drops'),rings=make(8,'ellipse','rings');
 let start=0,last=0,fired={},gone=false,tipx=1066,tipy=318,chop=0;
 const ring=(x,size)=>{const k=rings.find(a=>a.life<=0);if(k)Object.assign(k,{x,size,life:1})};
-const splash=(x,n,power,wide)=>{for(const d of drops){if(!n)break;if(d.life>0)continue;n--;Object.assign(d,{dust:0,x:x+(Math.random()-.5)*wide,y:SEA,vx:(Math.random()-.5)*power*.9,vy:-power*(.35+Math.random()*.85),r:3+Math.random()*8,life:1})}};
+const splash=(x,n,power,wide)=>{for(const d of drops){if(!n)break;if(d.life>0)continue;n--;Object.assign(d,{x:x+(Math.random()-.5)*wide,y:SEA,vx:(Math.random()-.5)*power*.9,vy:-power*(.35+Math.random()*.85),r:3+Math.random()*8,life:1})}};
 const once=(k,f)=>{if(!fired[k]){fired[k]=1;f()}};
 const go=()=>{if(!gone){gone=true;location.href=$('moon').href}};
-// shark leap: bursts out by the boat and rises until it hangs right over the name
-const RISE=.9,LEAP=1.75,CLIMB=4.1,BIG=1.32;
-const flight=k=>{const u=.5*(1-Math.pow(1-k,2.1)),x=mix(1110,-90,u),y=800-4*500*u*(1-u);return[x,y,Math.atan2(-2000*(1-2*u),-1200)]};
-// climb: barely moves while the shark rises, then follows it up through the stars to Stitchcrate
-const sink=k=>{const a=Math.pow(k,5);return a/(a+Math.pow(1-k,1.9))};
+// shark leap: one unbroken arc from the boat, over the name and back down to the water
+const RISE=.9,LEAP=2.3,CLIMB=3.1,BIG=1.32;
+const flight=u=>[mix(1110,-90,u),800-2000*u*(1-u),Math.atan2(-2000*(1-2*u),-1200)];
+// climb: the view is already lifting as the shark crosses the name, and leaves it behind
+const sink=k=>{const a=Math.pow(k,3.6);return a/(a+Math.pow(1-k,1.8))};
 const page=document.querySelector('main');let deep=0,off=0;
 function draw(now){
  const sec=now/1000,dt=Math.min(.05,(now-last)/1000||0);last=now;const t=start?(now-start)/1000:-1;
@@ -122,14 +122,11 @@ function draw(now){
   once('a',()=>ring(BOB[0],70));if(t>.35)once('b',()=>ring(BOB[0],120));
   if(t>.9){once('c',()=>{chop=1;splash(1095,60,600,190);ring(1095,260);ring(1080,170);$('fly').setAttribute('visibility','visible')});
    const p=clamp((t-RISE)/CLIMB);off=sink(p)*deep;page.style.transform=`translateY(${off}px)`;const n=$('next');if(n)n.style.transform=`translateY(${Math.min(0,off-deep+2)}px)`;
-   const f=clamp((t-RISE)/LEAP),up=ease(clamp((t-RISE-LEAP+.15)/.95)),wig=Math.sin(t*11)*3.5*(1-f*.6)*(1-up*.4);
-   let[x,y,a]=flight(f);const big=mix(BIG,.62,up);
-   // off the name and into the night sky, a little ahead of the camera
-   x=mix(x,600,up)-Math.sin(up*Math.PI)*70;y+=Math.sin(t*2.4)*5*f*(1-up)-off/S*.92;a=mix(a,-Math.PI/2+.12,up);
-   const fade=1-ease(clamp((off/deep-.5)/.3));fish=up<.6?{x,y,a:a+wig*Math.PI/180,big}:null;
-   set($('fly'),'transform',`translate(${x} ${y}) rotate(${a*180/Math.PI+wig}) scale(${big} ${-big})`);set($('fly'),'opacity',fade);
-   if(up>.25&&fade>.05)for(let q=0;q<2;q++){const d=drops.find(o=>o.life<=0);if(d)Object.assign(d,{dust:1,x:x+(Math.random()-.5)*150*big,y:y+(120+Math.random()*260)*big,vx:(Math.random()-.5)*40,vy:30+Math.random()*70,r:1.5+Math.random()*4,life:1})}
-   const A=fish?fish.a:a,mx=x+(Math.cos(A)*273+Math.sin(A)*25)*big,my=y+(Math.sin(A)*273-Math.cos(A)*25)*big;bx=mx;by=my;aim=[mx,Math.min(my,SEA)];pull=1;sag=0;
+   const f=clamp((t-RISE)/LEAP),wig=Math.sin(t*11)*3.5,[x,y,a]=flight(f);
+   fish=f<1?{x,y,a:a+wig*Math.PI/180}:null;
+   set($('fly'),'transform',`translate(${x} ${y}) rotate(${a*180/Math.PI+wig}) scale(${BIG} ${-BIG})`);
+   const A=a+wig*Math.PI/180,mx=x+(Math.cos(A)*273+Math.sin(A)*25)*BIG,my=y+(Math.sin(A)*273-Math.cos(A)*25)*BIG;bx=mx;by=my;aim=[mx,Math.min(my,SEA)];pull=1;sag=0;
+   if(f>.74)once('d',()=>{chop=1;splash(150,40,560,220);ring(150,280)});
    const lean=clamp((t-RISE)/.3);tilt-=lean*7;lift+=lean*5;
    if(p>=1)go();
   }}
@@ -139,9 +136,9 @@ function draw(now){
  const k=start?1-Math.pow(.0001,dt):1;tipx=mix(tipx,gx,k);tipy=mix(tipy,gy,k);
  set($('rod'),'d',`M${hx} ${hy}Q${mix((hx+tipx)/2,hx+30,pull*.8)} ${mix((hy+tipy)/2,hy-92,pull*.8)} ${tipx} ${tipy}`);
  set($('line'),'d',`M${tipx} ${tipy}Q${(tipx+bx)/2+sag} ${(tipy+by)/2} ${bx} ${aim?by:Math.min(by,SEA+16)}`);
- set($('line'),'opacity',aim?(by>SEA?0:clamp(1-off/innerHeight*1.6)):1);
+ set($('line'),'opacity',aim&&by>SEA?0:1);
  set($('float'),'transform',`translate(${BOB[0]} ${start?by:by})`);set($('float'),'visibility',t>.62?'hidden':'visible');
- for(const d of drops)if(d.life>0){if(d.dust){d.life-=dt*1.1;set(d.e,'opacity',Math.max(0,d.life))}else{d.vy+=900*dt;set(d.e,'opacity',1)}d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.y>SEA+6&&d.vy>0)d.life=0;set(d.e,'visibility',d.life>0?'visible':'hidden');set(d.e,'cx',d.x);set(d.e,'cy',d.y);set(d.e,'r',d.r)}
+ for(const d of drops)if(d.life>0){d.vy+=900*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.y>SEA+6&&d.vy>0)d.life=0;set(d.e,'visibility',d.life>0?'visible':'hidden');set(d.e,'cx',d.x);set(d.e,'cy',d.y);set(d.e,'r',d.r)}
  for(const g of rings)if(g.life>0){g.life-=dt*.8;const w=g.size*(1-g.life);set(g.e,'visibility',g.life>0?'visible':'hidden');set(g.e,'cx',g.x);set(g.e,'cy',SEA+18);set(g.e,'rx',10+w);set(g.e,'ry',3+w*.13);set(g.e,'opacity',Math.max(0,g.life))}
  chop=Math.max(0,chop-dt*.35);if(scrollY<innerHeight&&off<innerHeight||still)water(sec,{tilt:q,lift,hx,hy,fish,pull});
  if(!still)requestAnimationFrame(draw)}
@@ -158,7 +155,7 @@ function size(){W=cv.clientWidth;H=cv.clientHeight;D=Math.min(1.5,devicePixelRat
  [...T.textContent].forEach((ch,i)=>{const o=T.getStartPositionOfChar(i);g.fillText(ch,o.x,o.y)})}
 function water(sec,o){
  if(!W)size();const m=mir.getContext('2d');m.setTransform(1,0,0,1,0,0);m.clearRect(0,0,mir.width,mir.height);m.drawImage(word,0,0);
- if(o.fish){world(m);m.translate(o.fish.x,o.fish.y);m.rotate(o.fish.a);m.scale(o.fish.big,-o.fish.big);paint(m,body)}
+ if(o.fish){world(m);m.translate(o.fish.x,o.fish.y);m.rotate(o.fish.a);m.scale(BIG,-BIG);paint(m,body)}
  world(m);m.save();m.translate(0,o.lift);m.translate(956,SEA);m.rotate(o.tilt);m.translate(-956,-SEA);paint(m,hull);m.restore();
  m.strokeStyle='#e2d6ff';m.lineWidth=3.5;m.beginPath();m.moveTo(o.hx,o.hy);m.quadraticCurveTo(mix((o.hx+tipx)/2,o.hx+30,o.pull*.8),mix((o.hy+tipy)/2,o.hy-92,o.pull*.8),tipx,tipy);m.stroke();
  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
@@ -182,5 +179,5 @@ requestAnimationFrame(draw);
 $('moon').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||still)return;e.preventDefault();if(start)return go();
  start=performance.now();document.documentElement.classList.add('dive');deep=$('high').offsetHeight+innerHeight+scrollY;const f=document.createElement('iframe');f.id='next';f.title='Stitchcrate';f.tabIndex=-1;f.src=$('moon').href;document.body.append(f)});
 for(const k of['wheel','touchmove'])addEventListener(k,e=>{if(start)e.preventDefault()},{passive:false});
-addEventListener('pageshow',e=>{if(!e.persisted)return;start=0;fired={};gone=false;page.style.transform='';off=0;document.documentElement.classList.remove('dive');chop=0;$('next')?.remove();set($('fly'),'visibility','hidden');set($('fly'),'opacity',1);set($('shade'),'opacity',0);for(const a of[...drops,...rings]){a.life=0;set(a.e,'visibility','hidden')}});
+addEventListener('pageshow',e=>{if(!e.persisted)return;start=0;fired={};gone=false;page.style.transform='';off=0;document.documentElement.classList.remove('dive');chop=0;$('next')?.remove();set($('fly'),'visibility','hidden');set($('shade'),'opacity',0);for(const a of[...drops,...rings]){a.life=0;set(a.e,'visibility','hidden')}});
 }</script></body></html>
