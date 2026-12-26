@@ -21,7 +21,7 @@ a{color:inherit}:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 main{position:relative}
 .high{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:130svh;overflow:hidden;background:var(--bg);display:none}.dive .high{display:block}.dive .hero{overflow:visible}
 .hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
-.sea{position:absolute;left:0;right:0;top:var(--h);bottom:0;background:var(--sea)}
+.sea{position:absolute;left:0;right:0;top:var(--h);bottom:0;background:linear-gradient(var(--sea) 45%,var(--bg))}
 .sky{position:absolute;inset:0 0 auto;height:var(--h);clip-path:inset(-200vh 0 0 0)}
 .stars{position:absolute;inset:0 -400px 0 0;opacity:.7;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='240' fill='%23ededec'%3E%3Ccircle cx='38' cy='61' r='1.2'/%3E%3Ccircle cx='172' cy='134' r='.8'/%3E%3Ccircle cx='266' cy='28' r='.9'/%3E%3Ccircle cx='331' cy='196' r='1.3'/%3E%3Ccircle cx='97' cy='205' r='.7'/%3E%3C/svg%3E");animation:drift 110s linear infinite}
 .stars.b{inset:0 -290px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='290' height='170' fill='%23ededec'%3E%3Ccircle cx='61' cy='22' r='.8'/%3E%3Ccircle cx='214' cy='97' r='1'/%3E%3Ccircle cx='128' cy='151' r='.7'/%3E%3C/svg%3E");animation:drift2 70s linear infinite,twinkle 6s ease-in-out infinite}
@@ -39,17 +39,18 @@ main{position:relative}
 .below{position:relative;z-index:1;flex:1;margin-top:var(--h);padding:clamp(84px,15svh,140px) max(20px,3vw) 22px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 20px}
 .below p{grid-column:6/12;font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:39ch;text-wrap:pretty}.cue{grid-column:1/5;align-self:end;justify-self:start;gap:12px}.cue svg{width:11px}
 #next{position:fixed;inset:0;z-index:9;width:100%;height:100%;border:0;background:var(--bg);transform:translateY(-120%)}
-#links{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:0 max(20px,3vw)}
-.stop{position:relative;z-index:1;display:grid;grid-template-columns:62fr 38fr}
+#links{position:relative;overflow:hidden;padding:0 max(20px,3vw)}
+.stop{position:relative;z-index:1;display:grid;grid-template-columns:62fr 38fr;min-height:100svh}.stop>h2,.stop>.t{position:relative}
+.wash{position:absolute;z-index:0;top:0;bottom:0;left:calc(-1*max(20px,3vw));width:calc(100% + 2*max(20px,3vw));height:100%;-webkit-mask:linear-gradient(#0000,#000 24%,#000 74%,#0000);mask:linear-gradient(#0000,#000 24%,#000 74%,#0000)}
 .stop h2{font-size:clamp(68px,13.5vw,196px)}.stop .t p{max-width:31ch;margin:10px 0 14px}
-.one{padding:clamp(90px,15vw,210px) 0 clamp(46px,6vw,84px);border-bottom:1px solid var(--line)}.one .t{align-self:end;padding:0 0 14px clamp(24px,4vw,64px)}
-.two{padding:clamp(34px,4vw,56px) 0 clamp(210px,27vw,390px)}.two .t{order:-1;padding:8px 0 0 clamp(0px,17vw,250px)}.two h2{font-size:clamp(58px,9.4vw,136px);padding-left:clamp(24px,4vw,64px)}
-.rope{position:absolute;left:calc(max(20px,3vw) + (100% - 2*max(20px,3vw)) * .62);top:0;bottom:clamp(120px,15vw,210px);width:1px;background:#6a6a6c}.rope svg{position:absolute;bottom:-45px;left:-19px;width:40px}
+.one{align-content:end;padding:90px 0 clamp(70px,13vh,130px)}.one .t{align-self:end;padding:0 0 14px clamp(24px,4vw,64px)}
+.two{align-content:start;padding:clamp(70px,12vh,130px) 0 60px}#roblox .wash{-webkit-mask:linear-gradient(#0000,#000 14%,#000 88%,#0000);mask:linear-gradient(#0000,#000 14%,#000 88%,#0000)}#tiktok .wash{height:114%;pointer-events:none;-webkit-mask:linear-gradient(rgba(0,0,0,0.000) 0.0%,rgba(0,0,0,0.016) 4.5%,rgba(0,0,0,0.104) 9.0%,rgba(0,0,0,0.275) 13.5%,rgba(0,0,0,0.500) 18.0%,rgba(0,0,0,0.725) 22.5%,rgba(0,0,0,0.896) 27.0%,rgba(0,0,0,0.984) 31.5%,rgba(0,0,0,1.000) 36.0%,rgba(0,0,0,1.000) 52.0%,rgba(0,0,0,0.984) 57.8%,rgba(0,0,0,0.896) 63.5%,rgba(0,0,0,0.725) 69.2%,rgba(0,0,0,0.500) 75.0%,rgba(0,0,0,0.275) 80.8%,rgba(0,0,0,0.104) 86.5%,rgba(0,0,0,0.016) 92.2%,rgba(0,0,0,0.000) 98.0%);mask:linear-gradient(rgba(0,0,0,0.000) 0.0%,rgba(0,0,0,0.016) 4.5%,rgba(0,0,0,0.104) 9.0%,rgba(0,0,0,0.275) 13.5%,rgba(0,0,0,0.500) 18.0%,rgba(0,0,0,0.725) 22.5%,rgba(0,0,0,0.896) 27.0%,rgba(0,0,0,0.984) 31.5%,rgba(0,0,0,1.000) 36.0%,rgba(0,0,0,1.000) 52.0%,rgba(0,0,0,0.984) 57.8%,rgba(0,0,0,0.896) 63.5%,rgba(0,0,0,0.725) 69.2%,rgba(0,0,0,0.500) 75.0%,rgba(0,0,0,0.275) 80.8%,rgba(0,0,0,0.104) 86.5%,rgba(0,0,0,0.016) 92.2%,rgba(0,0,0,0.000) 98.0%)}.two .t{order:-1;padding:8px 0 0 clamp(0px,17vw,250px)}.two h2{font-size:clamp(58px,9.4vw,136px);padding-left:clamp(24px,4vw,64px)}
+.rope{position:absolute;z-index:1;left:calc(max(20px,3vw) + (100% - 2*max(20px,3vw)) * .62);top:0;bottom:58svh;width:1px;background:linear-gradient(#0000,#6a6a6c 34svh)}.rope svg{position:absolute;bottom:-45px;left:-19px;width:40px}
 .swim{position:absolute;left:-30%;pointer-events:none;animation:swim linear infinite}@keyframes swim{to{transform:translateX(170vw)}}
-.f1{top:3%;width:150px;animation-duration:42s;animation-delay:-14s}.f2{top:80%;width:105px;animation-duration:58s;animation-delay:-25s}.sh{right:-60%;left:auto;bottom:18px;width:clamp(260px,40vw,560px);animation:back 46s linear -11s infinite}@keyframes back{to{transform:translateX(-200vw)}}
+.f1{top:3%;width:150px;animation-duration:42s;animation-delay:-14s}.f2{top:80%;width:105px;animation-duration:58s;animation-delay:-25s}
 .bub{position:absolute;bottom:-20px;border-radius:50%;border:1px solid #55555a;animation:rise linear infinite}@keyframes rise{to{transform:translate(18px,-1700px);opacity:0}}
 @media(max-width:760px){:root{--h:max(44svh,260px)}.tip{top:64%;right:calc(100% + 12px)}.tip svg{transform:scaleY(-1);margin-top:-9px}.below{display:flex;flex-direction:column;justify-content:space-between;padding-top:92px}.below p{padding-left:12vw}.cue{align-self:flex-start}
-.stop{grid-template-columns:minmax(0,1fr);padding-left:26px}.stop .t,.two .t{padding:18px 0 0 11vw;order:0}.two h2{padding:0}.one{padding-top:96px}.two{padding-bottom:250px}.rope{left:24px;bottom:150px}}
+.stop{grid-template-columns:minmax(0,1fr);padding-left:26px}.wash{left:-20px;width:calc(100% + 40px)}.stop .t,.two .t{padding:18px 0 0 11vw;order:0}.two h2{padding:0}.one{padding-bottom:110px}.two{padding-top:84px;padding-bottom:40px}.rope{left:24px;bottom:56svh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <div class="high" id="high" aria-hidden="true"><div class="stars"></div><div class="stars b"></div><div class="cloud b"></div></div>
@@ -88,9 +89,9 @@ main{position:relative}
 <div class="below"><p>I'm xan, a humble fischer. I've been on Roblox since 2016 and most of that time now goes to Fisch.</p>
 <a class="go cue" href="#links">Scroll down<svg viewBox="0 0 11 20" fill="none" stroke="currentColor" stroke-width="1.500" aria-hidden="true"><path d="M5.500 0v18M1 13.500l4.500 4.500 4.500-4.500"/></svg></a></div></div>
 <section id="links" aria-label="My links">
-<div aria-hidden="true"><svg class="swim f1" viewBox="0 0 220 120" fill="none" stroke="#6a6a6c" stroke-width="1.6" aria-hidden="true"><g transform="translate(90 30) scale(-0.9 0.9)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(150 52) scale(-0.7 0.7)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(110 78) scale(-0.8 0.8)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(205 30) scale(-0.6 0.6)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(60 62) scale(-0.5 0.5)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g></svg><svg class="swim f2" viewBox="0 0 220 120" fill="none" stroke="#6a6a6c" stroke-width="1.6" aria-hidden="true"><g transform="translate(100 40) scale(-0.9 0.9)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(170 66) scale(-0.7 0.7)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(120 90) scale(-0.6 0.6)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g></svg><i class="bub" style="left:12%;width:9px;height:9px;animation-duration:19s;animation-delay:-3s"></i><i class="bub" style="left:27%;width:14px;height:14px;animation-duration:25s;animation-delay:-11s"></i><i class="bub" style="left:44%;width:7px;height:7px;animation-duration:17s;animation-delay:-8s"></i><i class="bub" style="left:58%;width:11px;height:11px;animation-duration:22s;animation-delay:-16s"></i><i class="bub" style="left:71%;width:17px;height:17px;animation-duration:29s;animation-delay:-5s"></i><i class="bub" style="left:83%;width:8px;height:8px;animation-duration:18s;animation-delay:-12s"></i><i class="bub" style="left:93%;width:12px;height:12px;animation-duration:24s;animation-delay:-20s"></i><svg class="swim sh" viewBox="-340 -190 730 370"><g transform="scale(-1 1)"><use href="#shark"/></g></svg><div class="rope"><svg viewBox="0 0 40 48" fill="none" stroke="#a3a3a0" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M20 2v26a9 9 0 1 1-18 0l7 5"/></svg></div></div>
-<div class="stop one"><h2>TikTok</h2><div class="t"><span class="mono">@xandurrs</span><p>This is where my videos go.</p><a class="go" href="https://tiktok.com/@xandurrs">Watch on TikTok</a></div></div>
-<div class="stop two"><h2>Roblox</h2><div class="t"><span class="mono">@xanathann</span><p>My profile. If I'm online, I'm probably holding a rod.</p><a class="go" href="https://www.roblox.com/users/7912039/profile">See my profile</a></div></div>
+<div aria-hidden="true"><svg class="swim f1" viewBox="0 0 220 120" fill="none" stroke="#6a6a6c" stroke-width="1.6" aria-hidden="true"><g transform="translate(90 30) scale(-0.9 0.9)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(150 52) scale(-0.7 0.7)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(110 78) scale(-0.8 0.8)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(205 30) scale(-0.6 0.6)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(60 62) scale(-0.5 0.5)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g></svg><svg class="swim f2" viewBox="0 0 220 120" fill="none" stroke="#6a6a6c" stroke-width="1.6" aria-hidden="true"><g transform="translate(100 40) scale(-0.9 0.9)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(170 66) scale(-0.7 0.7)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(120 90) scale(-0.6 0.6)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g></svg><i class="bub" style="left:12%;width:9px;height:9px;animation-duration:19s;animation-delay:-3s"></i><i class="bub" style="left:27%;width:14px;height:14px;animation-duration:25s;animation-delay:-11s"></i><i class="bub" style="left:44%;width:7px;height:7px;animation-duration:17s;animation-delay:-8s"></i><i class="bub" style="left:58%;width:11px;height:11px;animation-duration:22s;animation-delay:-16s"></i><i class="bub" style="left:71%;width:17px;height:17px;animation-duration:29s;animation-delay:-5s"></i><i class="bub" style="left:83%;width:8px;height:8px;animation-duration:18s;animation-delay:-12s"></i><i class="bub" style="left:93%;width:12px;height:12px;animation-duration:24s;animation-delay:-20s"></i><div class="rope"><svg viewBox="0 0 40 48" fill="none" stroke="#a3a3a0" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M20 2v26a9 9 0 1 1-18 0l7 5"/></svg></div></div>
+<div class="stop one" id="tiktok"><canvas class="wash" aria-hidden="true"></canvas><h2>TikTok</h2><div class="t"><span class="mono">@xandurrs</span><p>This is where my videos go.</p><a class="go" href="https://tiktok.com/@xandurrs">Watch on TikTok</a></div></div>
+<div class="stop two" id="roblox"><canvas class="wash" aria-hidden="true"></canvas><h2>Roblox</h2><div class="t"><span class="mono">@xanathann</span><p>My profile. If I'm online, I'm probably holding a rod.</p><a class="go" href="https://www.roblox.com/users/7912039/profile">See my profile</a></div></div>
 </section>
 </main>
 <script>{
@@ -137,6 +138,7 @@ function draw(now){
  for(const d of drops)if(d.life>0){d.vy+=900*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.y>SEA+6&&d.vy>0)d.life=0;set(d.e,'visibility',d.life>0?'visible':'hidden');set(d.e,'cx',d.x);set(d.e,'cy',d.y);set(d.e,'r',d.r)}
  for(const g of rings)if(g.life>0){g.life-=dt*.8;const w=g.size*(1-g.life);set(g.e,'visibility',g.life>0?'visible':'hidden');set(g.e,'cx',g.x);set(g.e,'cy',SEA+18);set(g.e,'rx',10+w);set(g.e,'ry',3+w*.13);set(g.e,'opacity',Math.max(0,g.life))}
  chop=Math.max(0,chop-dt*.35);if(scrollY<innerHeight&&off<innerHeight||still)water(sec,{tilt:q,lift,hx,hy,fish,pull});
+ if(!start||still)wash(still?0:sec);
  if(!still)requestAnimationFrame(draw)}
 // water: the scene is mirrored strip by strip, each strip shifted by passing waves
 const cv=$('water'),cx=cv.getContext('2d'),word=document.createElement('canvas'),mir=document.createElement('canvas'),TALL=190,DEEP=140;
@@ -168,6 +170,70 @@ function water(sec,o){
   cx.setLineDash([46+z*90,60+(i*37%70)+z*60,14+z*40,90+z*120]);cx.lineDashOffset=(i%2?1:-1)*sec*(9+z*16)+i*83;
   cx.beginPath();for(let x=-20;x<=W+20;x+=14){const q=y+Math.sin(x*k+v)*a+Math.sin(x*k*.43-v*.7)*a*.6;x<0?cx.moveTo(x,q):cx.lineTo(x,q)}cx.stroke()}
  cx.setLineDash([]);cx.globalAlpha=1}
+// section backgrounds: a faded picture seen through moving water
+// put a file path here to use it: .jpg/.png/.webp for a still, .mp4/.webm for a clip
+const PICS={tiktok:'/img/tiktok.webp',roblox:''};
+const pen=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.lineWidth=3;g.strokeStyle='#ededec';g.lineJoin=g.lineCap='round';f(g);return c};
+const fishy=(g,x,y,k)=>{g.save();g.translate(x,y);g.scale(k,k);g.stroke(new Path2D('M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z'));g.restore()};
+const ART={
+ tiktok:()=>pen(1600,900,g=>{for(let i=0;i<12;i++){const x=90+i%6*242,y=70+(i/6|0)*410;g.globalAlpha=.55+.45*((i*7%5)/4);g.strokeRect(x,y,204,350);g.beginPath();
+  if(i%4===0)for(let k=0;k<5;k++){g.moveTo(x+18,y+150+k*34);g.bezierCurveTo(x+60,y+128+k*34,x+130,y+176+k*34,x+186,y+148+k*34)}
+  else if(i%4===2){g.arc(x+138,y+82,30,0,7);g.moveTo(x+20,y+250);g.lineTo(x+184,y+250);g.moveTo(x+52,y+250);g.lineTo(x+126,y+140);g.lineTo(x+132,y+282)}
+  g.stroke();if(i%4===1){fishy(g,x+40,y+130,1.8);fishy(g,x+76,y+212,1.2)}if(i%4===3){g.save();g.translate(x+22,y+160);g.scale(.26,.26);g.translate(330,0);g.stroke(new Path2D(document.querySelector('#shark>path:nth-child(2)').getAttribute('d')));g.restore()}
+  g.beginPath();g.moveTo(x+18,y+318);g.lineTo(x+18,y+334);g.lineTo(x+32,y+326);g.closePath();g.stroke()}}),
+ roblox:()=>document.createElement('canvas')};
+// Roblox background: a fisherman on a dock who casts, hooks a fish, holds it up and lets it go
+const LOOP=11,ang=d=>d*Math.PI/180,key=(t,k)=>{for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],ease(clamp((t-k[i-1][0])/(k[i][0]-k[i-1][0]))));return k[k.length-1][1]};
+const FISH=['#d9381e','#cfcec8','#8b8b88'];
+function angler(c,sec,w,h){const U=h/900,Q=w/U,SURF=Q<700?795:730,g=c.getContext('2d');if(c.width!==w||c.height!==h){c.width=w;c.height=h}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);g.setTransform(U,0,0,U,0,0);g.lineCap=g.lineJoin='round';
+ const t=sec%LOOP,n=Math.floor(sec/LOOP)%3,dock=clamp(Q*.33,165,560),mx=dock-78,my=SURF-64,far=mx+clamp(Q*.37,225,600),sway=Math.sin(sec*1.4)*2;
+ g.fillStyle='#19191b';g.fillRect(0,SURF,Q,900-SURF);g.fillStyle='#8b8b88';g.fillRect(0,SURF,Q,2);
+ // rod angle through the loop: rest, wind back, cast, wait, strike, lift, hold, toss
+ const deg=key(t,[[0,-58],[.5,-58],[1.3,-142],[1.7,-22],[2.3,-38],[5.2,-38],[5.5,-12],[6.1,-84],[7.3,-70],[9,-70],[9.6,-40],[10.2,-58],[11,-58]]),th=ang(deg),load=key(t,[[0,0],[5.1,0],[5.5,1],[6.6,.8],[7.4,.35],[9,.35],[9.3,0],[11,0]]);
+ const lean=key(t,[[0,0],[1.3,-9],[1.7,8],[2.4,0],[5.2,0],[5.5,6],[6.1,-11],[7.4,0],[11,0]]),sx=mx+6+lean*1.3,sy=my-152+sway,hx=sx+46*Math.cos(th*.62+.12)+6,hy=sy+46*Math.sin(th*.62+.12)+16;
+ let tx=hx+225*Math.cos(th),ty=hy+225*Math.sin(th);tx+=load*30;ty+=load*46;
+ // end of the line
+ let ex,ey,hook=0,gone=0;const hang=[tx+4,ty+46],bob=Math.sin(sec*2.2)*3,wet=[far,SURF+3+bob];
+ if(t<1.55){ex=hang[0];ey=hang[1]}
+ else if(t<2.35){const k=clamp((t-1.55)/.8);ex=mix(tx,far,k);ey=mix(ty+20,SURF,k*k)-Math.sin(k*Math.PI)*120}
+ else if(t<5.1){ex=wet[0];ey=wet[1]+(t>4.3?Math.abs(Math.sin(t*10))*14*(t-4.3):0)}
+ else if(t<7.3){const k=ease(clamp((t-5.1)/2.2));ex=mix(far,tx+6,k)+Math.sin(t*9)*10*(1-k);ey=mix(SURF+60,ty+104,Math.pow(k,.75));hook=1}
+ else if(t<9.1){ex=tx+6+Math.sin((t-7.3)*3.4)*16*(9.3-t)*.5;ey=ty+104;hook=1}
+ else if(t<10.1){const k=clamp((t-9.1)/1);gone=1;hook=1;ex=mix(tx+6,far-40,k);ey=mix(ty+104,SURF+50,k*k)-Math.sin(k*Math.PI)*90}
+ else{ex=hang[0];ey=hang[1]}
+ g.strokeStyle='#cfcec8';g.lineWidth=1.8;const lx=gone?hang[0]:ex,ly=gone?hang[1]:ey;g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo((tx+lx)/2+(hook||t<1.55?0:24),(ty+ly)/2+(t>2.35&&t<5.1?40:0),lx,ly);g.stroke();
+ g.save();g.beginPath();g.rect(0,-200,Q,SURF+200+(hook?6:30));g.clip();
+ if(hook){const wag=Math.sin(sec*13)*(t<7.3?.22:.09),a=gone?mix(-1.57,1.1,clamp((t-9.1)/1)):-1.57;g.translate(ex,ey);g.rotate(a+wag);g.scale(1.55,1.55);if(gone)g.scale(-1,1);g.translate(gone?-44:-4,0);g.scale(-1,1);
+  g.fillStyle=FISH[n];g.fill(new Path2D('M0 0C14-20 46-24 70-6L92-24 84 0 92 24 70 6C46 24 14 20 0 0z'));g.fillStyle='#111113';g.beginPath();g.arc(16,-4,3,0,7);g.fill();g.strokeStyle='#111113';g.lineWidth=2;g.beginPath();g.moveTo(28,-10);g.quadraticCurveTo(23,0,28,10);g.moveTo(42,-6);g.lineTo(50,0);g.lineTo(42,6);g.stroke()}
+ else{g.fillStyle='#ededec';g.beginPath();g.arc(ex,ey,9,0,7);g.fill();g.fillStyle='#d9381e';g.beginPath();g.arc(ex,ey,9,0,Math.PI);g.fill()}
+ g.restore();
+ // splashes and rings
+ const burst=(at,x,size)=>{const k=t-at;if(k<0||k>1.3)return;g.strokeStyle='#cfcec8';g.lineWidth=2;g.globalAlpha=1-k/1.3;g.beginPath();g.ellipse(x,SURF+6,12+k*size,3+k*size*.13,0,0,7);g.stroke();g.fillStyle='#ededec';for(let i=0;i<9;i++){const vx=(i-4)*size*.22,y=SURF-(size*2.6-Math.abs(i-4)*size*.35)*k+size*4.6*k*k;if(y<SURF){g.beginPath();g.arc(x+vx*k*2.4,y,3.5+i%3,0,7);g.fill()}}g.globalAlpha=1};
+ burst(2.35,far,42);burst(5.15,far,70);burst(5.95,far-20,95);burst(10,far-40,85);
+ // dock
+ g.fillStyle='#2e2e32';for(let x=dock-34;x>-30;x-=150){g.fillRect(x,SURF-50,20,320)}g.fillStyle='#55555a';g.fillRect(0,my,dock,22);g.fillStyle='#19191b';for(let x=dock-46;x>0;x-=46)g.fillRect(x,my,2.5,22);
+ // fisherman
+ g.fillStyle='#37373b';g.fillRect(mx-24,my-72,20,66);g.fillRect(mx+3,my-72,20,66);g.fillStyle='#8b8b88';g.beginPath();g.roundRect(mx-28,my-14,32,14,4);g.roundRect(mx,my-14,32,14,4);g.fill();
+ g.save();g.translate(mx,my-66);g.rotate(ang(lean));g.translate(0,sway);g.strokeStyle='#47474c';g.lineWidth=19;g.beginPath();g.moveTo(-4,-88);g.quadraticCurveTo(14,-52,hx-mx-6,hy-my+70-sway);g.stroke();
+ g.fillStyle='#68686c';g.beginPath();g.moveTo(-33,2);g.quadraticCurveTo(-37,-98,-14,-104);g.lineTo(14,-104);g.quadraticCurveTo(35,-98,32,2);g.closePath();g.fill();g.fillStyle='#4a4a4e';g.fillRect(-33,-14,65,6);
+ g.fillStyle='#cfcec8';g.beginPath();g.roundRect(-20,-150,42,44,13);g.fill();g.fillStyle='#d9381e';g.beginPath();g.moveTo(-24,-134);g.quadraticCurveTo(-24,-164,2,-164);g.quadraticCurveTo(24,-164,25,-141);g.lineTo(47,-137);g.lineTo(46,-131);g.lineTo(-24,-131);g.closePath();g.fill();g.fillStyle='#111113';g.beginPath();g.arc(12,-124,2.6,0,7);g.fill();g.restore();
+ g.strokeStyle='#ededec';g.lineWidth=4.5;g.beginPath();g.moveTo(hx-26*Math.cos(th),hy-26*Math.sin(th));g.lineTo(hx,hy);g.quadraticCurveTo(hx+130*Math.cos(th),hy+130*Math.sin(th),tx,ty);g.stroke();
+ g.strokeStyle='#7c7c80';g.lineWidth=19;g.beginPath();g.moveTo(sx-2,sy+2);g.quadraticCurveTo((sx+hx)/2-4,Math.max(sy,hy)+20,hx,hy);g.stroke();g.fillStyle='#cfcec8';g.beginPath();g.arc(hx,hy,10,0,7);g.fill()}
+const WASH=['tiktok','roblox'].map(id=>{const el=document.querySelector('#'+id+' .wash'),o={id,el,g:el.getContext('2d'),src:ART[id](),own:false};
+ if(PICS[id]){const clip=/\.(mp4|webm)$/.test(PICS[id]),m=document.createElement(clip?'video':'img');if(clip){m.muted=m.loop=m.playsInline=true;m.oncanplay=()=>{o.src=m;o.own=true;if(!still)m.play().catch(()=>{})}}else m.onload=()=>{o.src=m;o.own=true;if(still)wash(0)};m.src=PICS[id]}return o});
+function wash(sec){for(const o of WASH){const b=o.el.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)continue;
+ const w=Math.round(b.width),h=Math.round(b.height),g=o.g;if(o.el.width!==w||o.el.height!==h){o.el.width=w;o.el.height=h}g.clearRect(0,0,w,h);const rod=o.id==='roblox'&&!o.own,soft=rod?.35:1;if(rod)angler(o.src,still?7.8:sec,w,h);
+ const sw=o.src.videoWidth||o.src.naturalWidth||o.src.width,sh=o.src.videoHeight||o.src.naturalHeight||o.src.height,off=o.own?Math.round(h*.05):0,k=rod?1:Math.max((w+50)/sw,(h-off)/sh),dw=sw*k,dh=sh*k,top=o.own?-off:(dh-h)/2;
+ g.filter='none';const step=3;for(let y=0;y<h;y+=step){const dx=Math.sin(y*.021-sec*1.3)*7+Math.sin(y*.063+sec*2.1)*3+Math.sin(y*.009-sec*.6)*9;const sx=dx*soft;
+  g.globalAlpha=(rod?.68:o.own?.34:.2)*(.86+.14*Math.sin(y*.045-sec*1.6));if(y+top>=0)g.drawImage(o.src,0,(y+top)/k,sw,step/k,(w-dw)/2+sx,y,dw,step)}
+ g.strokeStyle='#ededec';g.lineWidth=1;for(let i=0;i<16;i++){const y=(i+.5)/16*h,v=sec*(i%2?.8:-.8)+i*1.9;g.globalAlpha=.1+.07*Math.sin(sec*.8+i);g.setLineDash([60+i*23%90,90+i*41%130,20,150]);g.lineDashOffset=(i%2?1:-1)*sec*16+i*70;g.beginPath();for(let x=-20;x<=w+20;x+=18){const q=y+Math.sin(x*.013+v)*7+Math.sin(x*.006-v*.6)*5;x<0?g.moveTo(x,q):g.lineTo(x,q)}g.stroke()}
+ g.setLineDash([]);g.globalAlpha=1}}
+// address follows the section in view: / then /tiktok then /roblox
+const LIVE=/^(xanathann\.github\.io|127\.0\.0\.1)$/.test(location.hostname);let at='';
+const PAGE={'':['/','xan'],tiktok:['/tiktok','xan on TikTok'],roblox:['/roblox','xan on Roblox']};
+function track(){if(start)return;let now='';for(const id of['tiktok','roblox'])if($(id).getBoundingClientRect().top<innerHeight*.5)now=id;
+ if(now===at&&location.pathname.replace(/\/$/,'')===PAGE[now][0].replace(/\/$/,'')&&!location.hash)return;at=now;document.title=PAGE[now][1];if(LIVE)history.replaceState(null,'',PAGE[now][0])}
+let due=0;addEventListener('scroll',()=>{clearTimeout(due);due=setTimeout(track,90)},{passive:true});addEventListener('load',()=>setTimeout(track,250));if(still)addEventListener('scroll',()=>wash(0),{passive:true});
 const fit=()=>{W=0;if(still)requestAnimationFrame(draw)};
 addEventListener('resize',fit);document.fonts?.ready.then(fit);document.fonts?.load('600 440px Fraunces').then(fit,()=>{});
 if(!still)setInterval(()=>{if(!start&&!document.hidden)ring(BOB[0],46)},2600);
