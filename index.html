@@ -10,7 +10,7 @@
 :root{color-scheme:dark;--h:max(52svh,300px);--w:clamp(400px,min(100vw,185svh),1500px);--ink:#f6f3ff;--dim:#c3bbdb}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#0b0816;color:var(--ink);font:400 17px/1.5 Geist,"Segoe UI",sans-serif;overflow-x:clip}
-main{position:relative;min-height:100svh;overflow:hidden;background:linear-gradient(#0c0a14,#241748 70%,#5a3a9c) 0 0/100% var(--h) no-repeat,linear-gradient(#2c1b5c,#140d2c 45%,#0b0816) 0 var(--h)/100% calc(100% - var(--h)) no-repeat}
+.hero{position:relative;min-height:100svh;overflow:hidden;background:linear-gradient(#0c0a14,#241748 70%,#5a3a9c) 0 0/100% var(--h) no-repeat,linear-gradient(#2c1b5c,#140d2c 45%,#0b0816) 0 var(--h)/100% calc(100% - var(--h)) no-repeat}
 .sky{position:absolute;inset:0 0 auto;height:var(--h);overflow:hidden}
 .stars{position:absolute;inset:0 -400px 0 0;background:radial-gradient(1.5px 1.5px at 40px 60px,#fff,#0000),radial-gradient(1px 1px at 170px 130px,#d9ccff,#0000),radial-gradient(1px 1px at 260px 30px,#fff,#0000),radial-gradient(1.5px 1.5px at 330px 190px,#d9ccff,#0000);background-size:400px 230px;animation:drift 90s linear infinite}
 .stars.b{background-size:290px 170px;background-position:90px 40px;inset:0 -290px 0 0;animation:drift2 60s linear infinite,twinkle 5s ease-in-out infinite}
@@ -28,34 +28,34 @@ main{position:relative;min-height:100svh;overflow:hidden;background:linear-gradi
 .glade{position:absolute;right:12%;top:calc(var(--h) + 8px);width:clamp(100px,11vw,158px);display:grid;gap:9px;justify-items:center}.glade i{display:block;height:3px;border-radius:3px;background:#e2d6ff;opacity:.5;animation:shim 3.4s ease-in-out infinite}.glade i:nth-child(2n){animation-delay:-1.3s}.glade i:nth-child(3n){animation-delay:-2.2s}@keyframes shim{50%{transform:scaleX(.45);opacity:.2}}
 #water{position:absolute;left:0;top:var(--h);width:100%;height:calc(100% - var(--h));-webkit-mask:linear-gradient(#000 45%,#0000 95%);mask:linear-gradient(#000 45%,#0000 95%)}
 #front{pointer-events:none;z-index:2}
-#shout{position:absolute;z-index:4;left:50%;top:calc(var(--h) + 22px);transform:translate(-50%,14px) scale(.9);opacity:0;padding:10px 22px;border-radius:999px;background:#fff;color:#2a1558;font-weight:700;font-size:clamp(19px,2.2vw,28px);white-space:nowrap;pointer-events:none;transition:opacity .2s,transform .35s cubic-bezier(.2,1.6,.4,1)}#shout.on{opacity:1;transform:translate(-50%,0)}
 #next{position:fixed;inset:0;z-index:9;width:100%;height:100%;border:0;background:#0c0a14;transform:translateX(100%)}
 .scene{overflow:visible;position:absolute;left:50%;width:var(--w);aspect-ratio:1200/800;transform:translateX(-50%);top:calc(var(--h) - var(--w) * .3667)}
 .word{font:700 460px Geist,"Segoe UI",sans-serif;letter-spacing:-.045em}
-.below{position:relative;z-index:1;margin-top:var(--h);padding:clamp(76px,13svh,130px) max(16px,calc((100vw - 1080px)/2)) 32px;display:grid;gap:26px}
+.hero{display:flex;flex-direction:column}
+.below{position:relative;z-index:1;flex:1;margin-top:var(--h);padding:clamp(76px,13svh,130px) max(16px,calc((100vw - 1080px)/2)) 26px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 .below p{margin:0;max-width:46ch;font-size:clamp(18px,1.7vw,22px);line-height:1.4;text-wrap:pretty}
-nav{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
-nav a{position:relative;isolation:isolate;display:grid;gap:2px;padding:16px 20px;border-radius:20px;color:var(--ink);text-decoration:none;background:#ffffff12;border:1px solid #ffffff26;transition:color .25s,transform .25s,border-color .25s,box-shadow .25s}
-nav a::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:linear-gradient(#c0a5ff,#9670ff);opacity:0;transition:opacity .25s}
-nav b{font-weight:600;font-size:18px}nav span{color:var(--dim);font-size:15px;transition:color .25s}
-nav .main,nav a:focus-visible{color:#160a30;border-color:#d3c1ff;box-shadow:0 14px 40px -14px #9670ff}nav .main::before,nav a:focus-visible::before{opacity:1}nav .main span,nav a:focus-visible span{color:#2a1558}
-nav:has(a:not(.main):focus-visible) .main{color:var(--ink);border-color:#ffffff26;box-shadow:none}nav:has(a:not(.main):focus-visible) .main::before{opacity:0}nav:has(a:not(.main):focus-visible) .main span{color:var(--dim)}
-nav a:focus-visible{outline:3px solid #cdbbff;outline-offset:3px}
-@media(hover:hover){nav a:hover{transform:translateY(-3px);color:#160a30;border-color:#d3c1ff;box-shadow:0 14px 40px -14px #9670ff}nav a:hover::before{opacity:1}nav a:hover span{color:#2a1558}
-nav:has(a:not(.main):hover) .main{color:var(--ink);border-color:#ffffff26;box-shadow:none}nav:has(a:not(.main):hover) .main::before{opacity:0}nav:has(a:not(.main):hover) .main span{color:var(--dim)}}
-#burger{position:absolute;z-index:4;top:18px;left:18px;width:48px;height:48px;padding:0;display:grid;place-content:center;gap:5px;border-radius:16px;border:1px solid #ffffff26;background:#ffffff12;cursor:pointer;transition:background .2s}
-#burger:hover{background:#ffffff26}#burger i{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .2s}
-#burger:has(+#menu:popover-open) i:nth-child(1){transform:translateY(7px) rotate(45deg)}#burger:has(+#menu:popover-open) i:nth-child(2){opacity:0}#burger:has(+#menu:popover-open) i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-#menu{position:absolute;inset:76px auto auto 18px;margin:0;width:240px;padding:8px;border-radius:20px;border:1px solid #ffffff2e;background:#1b1236;color:var(--ink);box-shadow:0 24px 50px -16px #000}
-#menu a{display:grid;padding:12px 14px;border-radius:13px;color:inherit;text-decoration:none;transition:background .2s,color .2s}#menu b{font-weight:600}#menu span{color:var(--dim);font-size:15px}
-#menu a:hover,#menu a:focus-visible{background:linear-gradient(#c0a5ff,#9670ff);color:#160a30}#menu a:hover span,#menu a:focus-visible span{color:#2a1558}
-#burger:focus-visible,#menu a:focus-visible{outline:3px solid #cdbbff;outline-offset:2px}
-@media(max-width:760px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav a:first-child{grid-column:1/-1}:root{--h:max(38svh,240px)}}
-@media(max-width:400px){nav a{padding:14px 15px}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.cue{align-self:center;display:grid;justify-items:center;gap:2px;padding:8px 18px;color:var(--ink);text-decoration:none;font-weight:500;border-radius:16px}.cue svg{width:26px;animation:dip 1.6s ease-in-out infinite}@keyframes dip{50%{transform:translateY(7px)}}
+.pill{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:999px;color:var(--ink);font-weight:600;text-decoration:none;background:#ffffff14;border:1px solid #ffffff2b;transition:color .25s,transform .25s,border-color .25s,box-shadow .25s}
+.pill::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:linear-gradient(#c0a5ff,#9670ff);opacity:0;transition:opacity .25s}
+.main,.pill:focus-visible{color:#160a30;border-color:#d3c1ff;box-shadow:0 14px 40px -14px #9670ff}.main::before,.pill:focus-visible::before{opacity:1}
+@media(hover:hover){.pill:hover{color:#160a30;border-color:#d3c1ff;box-shadow:0 14px 40px -14px #9670ff;transform:translateY(-3px)}.pill:hover::before{opacity:1}
+#links:has(.pill:not(.main):hover) .main{color:var(--ink);border-color:#ffffff2b;box-shadow:none}#links:has(.pill:not(.main):hover) .main::before{opacity:0}}
+.pill:focus-visible,.cue:focus-visible{outline:3px solid #cdbbff;outline-offset:3px}
+#top{position:absolute;z-index:4;top:18px;left:18px}
+#links{position:relative;overflow:hidden;background:linear-gradient(#0b0816,#1a0f45 22%,#120a33 60%,#05030d);padding:clamp(40px,8vh,90px) max(16px,calc((100vw - 1080px)/2)) clamp(150px,26vh,260px)}
+.stop{position:relative;z-index:1;min-height:min(74svh,560px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px clamp(24px,6vw,90px);align-content:center;align-items:center;padding-left:clamp(34px,5vw,64px)}
+.stop h2{margin:0;font-size:clamp(46px,8.6vw,118px);line-height:.95;letter-spacing:-.045em;font-weight:700}.stop p{margin:0 0 20px;font-size:clamp(18px,1.6vw,21px);max-width:36ch;text-wrap:pretty}.stop b{display:block;font-weight:600;color:#cdbbff;margin-bottom:4px;font-size:18px}
+.rope{position:absolute;left:max(24px,calc((100vw - 1080px)/2 + 8px));top:0;bottom:190px;width:2px;background:linear-gradient(#e2d6ff00,#e2d6ff99 12%,#e2d6ff66)}.rope svg{position:absolute;bottom:-46px;left:-19px;width:40px}
+.stop::before{content:"";position:absolute;left:1px;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 26px 8px #a884ff;transform:translateY(-50%)}
+.swim{position:absolute;left:-30%;pointer-events:none;animation:swim linear infinite}@keyframes swim{to{transform:translateX(170vw)}}
+.f1{top:27%;width:170px;animation-duration:34s}.f2{top:58%;width:120px;animation-duration:46s;animation-delay:-20s}.sh{right:-60%;left:auto;bottom:26px;width:clamp(300px,46vw,620px);opacity:.75;animation:back 38s linear -9s infinite}@keyframes back{to{transform:translateX(-200vw)}}
+.bub{position:absolute;bottom:-20px;border-radius:50%;border:1.5px solid #d9ccff80;animation:rise linear infinite}@keyframes rise{to{transform:translate(24px,-1900px);opacity:0}}
+html{scroll-behavior:smooth}
+@media(max-width:760px){:root{--h:max(42svh,250px)}.stop{grid-template-columns:minmax(0,1fr);min-height:min(66svh,470px)}.rope{left:22px}.stop::before{left:0}.tip{top:62%}.tip svg{transform:scaleY(-1);margin-top:-9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 </style></head><body><main>
-<button id="burger" type="button" popovertarget="menu" aria-label="Menu"><i></i><i></i><i></i></button>
-<div id="menu" popover><a href="/stitchcrate/"><b>Stitchcrate</b><span>Roblox clothing tool</span></a></div>
+<div class="hero">
+<a class="pill main" id="top" href="https://discord.gg/79RbChfVYX">Join the Discord</a>
 <div class="sky" aria-hidden="true"><div class="aur"></div><div class="aur b"></div><div class="stars"></div><div class="stars b"></div><div class="shoot"></div><div class="cloud"></div><div class="cloud b"></div><div class="cloud c"></div></div>
 <div class="glade" aria-hidden="true"><i style="width:96%"></i><i style="width:70%"></i><i style="width:84%"></i><i style="width:52%"></i><i style="width:66%"></i><i style="width:38%"></i><i style="width:46%"></i><i style="width:24%"></i></div>
 <a class="moon" id="moon" href="/stitchcrate/" aria-label="Click here to open Stitchcrate"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="10" width="30" height="21" rx="4" fill="#8455f5"/><path d="M2 18.500h30" stroke="#f3edff" stroke-width="2.500" stroke-dasharray="5 3"/><path d="M9 22 27 4" stroke="#2a1558" stroke-width="2.600" stroke-linecap="round"/><circle cx="26.500" cy="4.500" r="2.600" fill="none" stroke="#2a1558" stroke-width="1.800"/></svg><span>Stitchcrate</span><span class="tip">click here<svg viewBox="0 0 46 30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5C14 3 30 8 40 21M41 9v13H28"/></svg></span></a>
@@ -88,9 +88,14 @@ nav:has(a:not(.main):hover) .main{color:var(--ink);border-color:#ffffff26;box-sh
 <g id="rings" fill="none" stroke="#e2d6ff" stroke-width="2.500"></g>
 <g id="float"><circle r="9" fill="#fff"/><path d="M-9 0a9 9 0 0 0 18 0z" fill="#ff5f8f"/></g>
 <g id="drops" fill="#e6dcff"></g></svg>
-<div id="shout" aria-hidden="true">Huge shark caught!</div>
 <div class="below"><p>Hey, I'm xan, a humble fischer. I've been on Roblox since 2016, I post on TikTok, and I built Stitchcrate, a tool for previewing Roblox clothing.</p>
-<nav aria-label="Links"><a class="main" href="https://discord.gg/79RbChfVYX"><b>Join the Discord</b><span>serial fischers</span></a><a href="https://tiktok.com/@xandurrs"><b>TikTok</b><span>@xandurrs</span></a><a href="https://www.roblox.com/users/7912039/profile"><b>Roblox</b><span>@xanathann</span></a></nav></div>
+<a class="cue" href="#links">Scroll down<svg viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l10 10L23 3"/></svg></a></div></div>
+<section id="links" aria-label="My links">
+<div aria-hidden="true"><svg class="swim f1" viewBox="0 0 220 120" fill="#8f74e6" opacity=".55" aria-hidden="true"><g transform="translate(90 30) scale(-0.9 0.9)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(150 52) scale(-0.7 0.7)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(110 78) scale(-0.8 0.8)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(205 30) scale(-0.6 0.6)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(60 62) scale(-0.5 0.5)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g></svg><svg class="swim f2" viewBox="0 0 220 120" fill="#8f74e6" opacity=".55" aria-hidden="true"><g transform="translate(100 40) scale(-0.9 0.9)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(170 66) scale(-0.7 0.7)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g><g transform="translate(120 90) scale(-0.6 0.6)"><path d="M0 0C10-13 34-15 50-3L64-13 60 0 64 13 50 3C34 15 10 13 0 0z"/></g></svg><i class="bub" style="left:12%;width:9px;height:9px;animation-duration:19s;animation-delay:-3s"></i><i class="bub" style="left:27%;width:14px;height:14px;animation-duration:25s;animation-delay:-11s"></i><i class="bub" style="left:44%;width:7px;height:7px;animation-duration:17s;animation-delay:-8s"></i><i class="bub" style="left:58%;width:11px;height:11px;animation-duration:22s;animation-delay:-16s"></i><i class="bub" style="left:71%;width:17px;height:17px;animation-duration:29s;animation-delay:-5s"></i><i class="bub" style="left:83%;width:8px;height:8px;animation-duration:18s;animation-delay:-12s"></i><i class="bub" style="left:93%;width:12px;height:12px;animation-duration:24s;animation-delay:-20s"></i><svg class="swim sh" viewBox="-340 -190 730 370"><g transform="scale(-1 1)"><use href="#shark"/></g></svg><div class="rope"><svg viewBox="0 0 40 48" fill="none" stroke="#e2d6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 2v26a9 9 0 1 1-18 0l7 5"/></svg></div></div>
+<div class="stop"><h2>Discord</h2><div><p><b>serial fischers</b>My community server. Come hang out, talk fishing and meet the rest of the serial fischers.</p><a class="pill main" href="https://discord.gg/79RbChfVYX">Join the Discord</a></div></div>
+<div class="stop"><h2>TikTok</h2><div><p><b>@xandurrs</b>Where I post my videos. Follow me here to catch the new ones.</p><a class="pill" href="https://tiktok.com/@xandurrs">Follow on TikTok</a></div></div>
+<div class="stop"><h2>Roblox</h2><div><p><b>@xanathann</b>My Roblox profile. I've been playing since 2016, and lately that means a lot of Fisch.</p><a class="pill" href="https://www.roblox.com/users/7912039/profile">View my profile</a></div></div>
+</section>
 </main>
 <script>{
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches,SEA=440,BOB=[1082,454];
@@ -119,7 +124,6 @@ function draw(now){
    fish={x,y,a:a+wig*Math.PI/180};set($('fly'),'transform',`translate(${x} ${y}) rotate(${a*180/Math.PI+wig}) scale(${BIG} ${-BIG})`);
    const A=fish.a,mx=x+(Math.cos(A)*273+Math.sin(A)*25)*BIG,my=y+(Math.sin(A)*273-Math.cos(A)*25)*BIG;bx=mx;by=my;aim=[mx,Math.min(my,SEA)];pull=1;sag=0;
    const lean=clamp((t-RISE)/.3);tilt-=lean*7;lift+=lean*5;
-   if(f>.45)once('d',()=>$('shout').classList.add('on'));
    const p=clamp((t-RISE)/SLIDE),m=slide(p)*100;document.querySelector('main').style.transform=`translateX(${-m}%)`;const n=$('next');if(n)n.style.transform=`translateX(${100-m}%)`;
    if(p>=1)go();
   }}
@@ -133,7 +137,7 @@ function draw(now){
  set($('float'),'transform',`translate(${BOB[0]} ${start?by:by})`);set($('float'),'visibility',t>.62?'hidden':'visible');
  for(const d of drops)if(d.life>0){d.vy+=900*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.y>SEA+6&&d.vy>0)d.life=0;set(d.e,'visibility',d.life>0?'visible':'hidden');set(d.e,'cx',d.x);set(d.e,'cy',d.y);set(d.e,'r',d.r)}
  for(const g of rings)if(g.life>0){g.life-=dt*.8;const w=g.size*(1-g.life);set(g.e,'visibility',g.life>0?'visible':'hidden');set(g.e,'cx',g.x);set(g.e,'cy',SEA+18);set(g.e,'rx',10+w);set(g.e,'ry',3+w*.13);set(g.e,'opacity',Math.max(0,g.life))}
- chop=Math.max(0,chop-dt*.35);water(sec,{tilt:q,lift,hx,hy,fish,pull});
+ chop=Math.max(0,chop-dt*.35);if(scrollY<innerHeight||still)water(sec,{tilt:q,lift,hx,hy,fish,pull});
  if(!still)requestAnimationFrame(draw)}
 // water: the scene is mirrored strip by strip, each strip shifted by passing waves
 const cv=$('water'),cx=cv.getContext('2d'),word=document.createElement('canvas'),mir=document.createElement('canvas'),TALL=190,DEEP=140;
@@ -171,5 +175,5 @@ if(!still)setInterval(()=>{if(!start&&!document.hidden)ring(BOB[0],46)},2600);
 requestAnimationFrame(draw);
 $('moon').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||still)return;e.preventDefault();if(start)return go();
  start=performance.now();const f=document.createElement('iframe');f.id='next';f.title='Stitchcrate';f.tabIndex=-1;f.src=$('moon').href;document.body.append(f)});
-addEventListener('pageshow',e=>{if(!e.persisted)return;start=0;fired={};gone=false;document.querySelector('main').style.transform='';chop=0;$('next')?.remove();$('shout').classList.remove('on');set($('fly'),'visibility','hidden');set($('shade'),'opacity',0);for(const a of[...drops,...rings]){a.life=0;set(a.e,'visibility','hidden')}});
+addEventListener('pageshow',e=>{if(!e.persisted)return;start=0;fired={};gone=false;document.querySelector('main').style.transform='';chop=0;$('next')?.remove();set($('fly'),'visibility','hidden');set($('shade'),'opacity',0);for(const a of[...drops,...rings]){a.life=0;set(a.e,'visibility','hidden')}});
 }</script></body></html>
