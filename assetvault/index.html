@@ -33,7 +33,7 @@ canvas{display:block;width:100%;height:auto}#sheet{border:1px solid var(--line)}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}.tools .seg{gap:13px}.tools #pick{padding-inline:12px}.tools label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}.tools #clear,.tools #save{border-color:transparent;padding-inline:2px;font-weight:400}.tools #clear:hover,.tools #save:hover{border-bottom-color:var(--red)}
 input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--red)}
 #found{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}#found p{flex:1 1 260px}#found audio{width:min(100%,420px)}
-.figs{border-left:1px solid var(--line);display:grid;align-content:start}.figs canvas{padding:22px clamp(14px,1.6vw,26px) 14px}.figs canvas+canvas{border-top:1px solid var(--line)}
+.figs{border-left:1px solid var(--line);display:grid;align-content:start}.figs canvas{padding:22px clamp(14px,1.6vw,26px) 14px}.figs canvas+canvas{border-top:1px solid var(--line)}.figs canvas{transition:background .3s}.pale .figs canvas{background:#faf9f6}.pale .figs canvas+canvas{border-color:#d8d7d2}
 dialog{width:min(600px,calc(100vw - 32px));max-height:86vh;overflow:auto;background:#19191b;color:var(--ink);border:1px solid var(--edge);border-radius:2px;padding:28px}dialog::backdrop{background:#0b0b0ccc}dialog h2{font-size:34px;margin-bottom:18px}dialog form{margin-top:22px}
 details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:13px 0;font-weight:600}details>div{display:grid;gap:10px;padding-bottom:20px}b{color:var(--ink);font-weight:600}
 .row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:5px 0}.row i{display:block;background:var(--red);height:3px;margin:9px 0 5px}.row span+span{font:400 13px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--mute)}
@@ -87,17 +87,23 @@ async function load(id){const me=++turn;
   if(saved)URL.revokeObjectURL(saved);saved=URL.createObjectURL(f);const a=document.createElement('a');a.className='btn';a.href=saved;a.download=f.name;a.textContent='Download image';$('found').append(a);$('msg').textContent='Clothing item '+id+' loaded.';return}catch{err='The image came through broken. Try again.'}}
  S.manual=true;$('msg').textContent=err+' You can still do it by hand:';ui()}
 const flat=document.createElement('canvas');flat.width=585;flat.height=559;
-function sheet(){const f=flat.getContext('2d');f.clearRect(0,0,585,559);if(img)f.drawImage(img,0,0,585,559);else P.forEach((p,i)=>{f.fillStyle=i<6?FILL[i]:i%6===4||i%6===5?'#37373b':['#6d6d6e','#cfcec8','#6d6d6e','#d9381e'][i<12?i-6:[3,0,1,2][i-12]];f.fillRect(p[1],p[2],p[3],p[4])});
- const c=$('sheet').getContext('2d');c.fillStyle='#19191b';c.fillRect(0,0,585,559);c.drawImage(flat,0,0);
- if($('lines').checked){c.textAlign='center';c.lineWidth=1.5;c.font='500 14px "JetBrains Mono",monospace';P.forEach(p=>{c.setLineDash([5,4]);c.strokeStyle=img?'#ededec':'#19191b';c.strokeRect(p[1]+.5,p[2]+.5,p[3]-1,p[4]-1);if(!img){c.fillStyle=p[4]===64?'#ededec':'#111113';c.fillText(p[0],p[1]+p[3]/2,p[2]+p[4]/2+5)}});c.setLineDash([]);
+let pale=false;
+// true when at least half of the printed pixels on the panels are near black
+function isDark(f){const d=f.getImageData(0,0,585,559).data;let all=0,dark=0;
+ for(const[,x,y,w,h]of P)for(let j=y;j<y+h;j+=2)for(let i=x;i<x+w;i+=2){const k=(j*585+i)*4;if(d[k+3]<128)continue;all++;if(d[k]*.2126+d[k+1]*.7152+d[k+2]*.0722<58)dark++}
+ return all>200&&dark/all>=.5}
+function sheet(){const f=flat.getContext('2d',{willReadFrequently:true});f.clearRect(0,0,585,559);if(img)f.drawImage(img,0,0,585,559);else P.forEach((p,i)=>{f.fillStyle=i<6?FILL[i]:i%6===4||i%6===5?'#37373b':['#6d6d6e','#cfcec8','#6d6d6e','#d9381e'][i<12?i-6:[3,0,1,2][i-12]];f.fillRect(p[1],p[2],p[3],p[4])});
+ pale=!!img&&isDark(f);document.body.classList.toggle('pale',pale);
+ const c=$('sheet').getContext('2d');c.fillStyle=pale?'#faf9f6':'#19191b';c.fillRect(0,0,585,559);c.drawImage(flat,0,0);
+ if($('lines').checked){c.textAlign='center';c.lineWidth=1.5;c.font='500 14px "JetBrains Mono",monospace';P.forEach(p=>{c.setLineDash([5,4]);c.strokeStyle=pale?'#d9381e':img?'#ededec':'#19191b';c.strokeRect(p[1]+.5,p[2]+.5,p[3]-1,p[4]-1);if(!img){c.fillStyle=p[4]===64?'#ededec':'#111113';c.fillText(p[0],p[1]+p[3]/2,p[2]+p[4]/2+5)}});c.setLineDash([]);
   if(!img){c.fillStyle='#ededec';c.font='500 25px Fraunces,Georgia,serif';c.fillText('Body',84,60);const w=S.wear==='shirt'?'sleeve':'leg';c.fillText('Right '+w,110,330);c.fillText('Left '+w,475,330)}}
  forms()}
 function forms(){const pants=S.wear==='pants';['formF','formB'].forEach((id,b)=>{const c=$(id).getContext('2d'),x=155,y=22;c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,310,340);
  c.imageSmoothingEnabled=false;
- const panel=(i,dx,dy,on)=>{const p=P[i];c.fillStyle='#cfcec8';c.fillRect(x+dx,y+dy,p[3],p[4]);if(on)c.drawImage(flat,p[1],p[2],p[3],p[4],x+dx,y+dy,p[3],p[4])};
- c.fillStyle='#6a6a6c';c.fillRect(8,y+263,294,1);
+ const panel=(i,dx,dy,on)=>{const p=P[i];c.fillStyle=pale?'#bdbcb5':'#cfcec8';c.fillRect(x+dx,y+dy,p[3],p[4]);if(on)c.drawImage(flat,p[1],p[2],p[3],p[4],x+dx,y+dy,p[3],p[4])};
+ c.fillStyle=pale?'#8b8b88':'#6a6a6c';c.fillRect(8,y+263,294,1);
  const L=b?14:9,R=b?7:12;panel(L,-66,132,pants);panel(R,2,132,pants);panel(L,-132,0,!pants);panel(R,68,0,!pants);panel(b?5:0,-64,0,true);
- c.fillStyle='#a3a3a0';c.font='400 26px "JetBrains Mono",monospace';c.textAlign='left';c.fillText(b?'Back':'Front',8,y+297)})}
+ c.fillStyle=pale?'#4a4a4e':'#a3a3a0';c.font='400 26px "JetBrains Mono",monospace';c.textAlign='left';c.fillText(b?'Back':'Front',8,y+297)})}
 let resting=false;
 const say=h=>{resting=false;$('found').innerHTML=h};
 const idle=()=>{const[a,b]=T[S.type].i;say(`<h3>${a}</h3><p>${b}</p>`);resting=true};
