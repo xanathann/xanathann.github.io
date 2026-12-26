@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>AssetVault</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v28H0zM4 28h7v4H4zM21 28h7v4h-7z' fill='%23d9381e'/%3E%3Ccircle cx='16' cy='14' r='11.500' fill='%23111113'/%3E%3Cpath d='M16 14L16.00 5.00M16 14L23.79 18.50M16 14L8.21 18.50' stroke='%23ededec' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='14' r='3.600' fill='%23ededec'/%3E%3C/svg%3E">
-<meta name="description" content="Paste a Roblox clothing ID and see the shirt or pants on a body before you wear them. Also gets sound and accessory files, and reads the IDs inside them.">
+<meta name="description" content="Paste a Roblox clothing ID or link and see the shirt or pants on a body before you wear them. Also gets sound and accessory files, and reads the IDs inside them.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600&display=swap">
@@ -25,12 +25,13 @@ main{display:grid;grid-template-columns:minmax(290px,25vw) minmax(0,1fr) clamp(1
 .seg{display:flex;gap:18px}.seg button{border:0;border-bottom:1px solid transparent;border-radius:0;padding:8px 0;font:400 13px/1.2 "JetBrains Mono",ui-monospace,monospace;color:var(--mute)}.seg button:hover{color:var(--ink)}.seg button:active{background:none}.seg [aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
 #form{display:grid;grid-template-columns:minmax(0,1fr) auto}#seg{grid-column:1/-1;margin-bottom:10px}
 #asset{font:400 16px/1.3 "Plus Jakarta Sans","Trebuchet MS",sans-serif;height:48px;padding:0 12px;background:var(--field);color:var(--ink);border:1px solid var(--edge);border-right:0;border-radius:2px 0 0 2px;transition:border-color .2s}#asset::placeholder{color:var(--hint)}#asset:hover{border-color:#7a7a7d}#go{border-radius:0 2px 2px 0;height:48px}
+#get:empty{display:none}#get{margin-top:10px}#get .btn,#get button{width:100%;min-height:50px;gap:10px;background:var(--red);border-color:var(--red);color:#fff;font-size:16px}#get .btn:hover,#get button:hover{background:#bd2f17;border-color:#bd2f17}#get .btn:active,#get button:active{background:#a32813}#get [aria-busy=true]{cursor:progress;opacity:.75}
 #msg{color:var(--ink);margin-top:14px}#msg:empty,#steps:empty,#recent:empty{display:none}
 #steps{list-style:none;margin:20px 0 0;padding:0}#steps li{display:grid;gap:5px;justify-items:start;padding:14px 0 18px;border-top:1px solid var(--line)}#steps .btn,#steps button{margin-top:7px}
 #recent{margin-top:auto;padding-top:34px;display:flex;flex-wrap:wrap;gap:0 18px}#recent span{width:100%;font:400 13px/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--mute)}#recent button{border:0;border-bottom:1px solid transparent;border-radius:0;padding:6px 0;font-weight:400;font-size:14px}#recent button:hover{border-bottom-color:var(--red)}#recent [data-x]{color:var(--mute)}
 #table{padding:clamp(20px,3.4vh,34px) clamp(20px,3vw,48px) 34px;display:flex;flex-direction:column}#drop{width:100%;max-width:max(420px,calc((100vh - 250px)*1.0465))}#drop.over #sheet{outline:2px solid var(--red);outline-offset:5px}
 canvas{display:block;width:100%;height:auto}#sheet{border:1px solid var(--line)}
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}.tools .seg{gap:13px}.tools #pick{padding-inline:12px}.tools label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}.tools #clear,.tools #save{border-color:transparent;padding-inline:2px;font-weight:400}.tools #clear:hover,.tools #save:hover{border-bottom-color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}.tools .seg{gap:13px}.tools #pick{padding-inline:12px}.tools label{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}.tools #clear,.tools #save{padding-inline:12px}
 input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--red)}
 #found{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}#found p{flex:1 1 260px}#found audio{width:min(100%,420px)}
 .figs{border-left:1px solid var(--line);display:grid;align-content:start}.figs canvas{padding:22px clamp(14px,1.6vw,26px) 14px}.figs canvas+canvas{border-top:1px solid var(--line)}
@@ -46,8 +47,8 @@ body{transition:background-color .5s,color .3s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div class="stars" aria-hidden="true"></div>
 <header><a class="back" href="/"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.500" aria-hidden="true"><path d="M18 6H1M6 1 1 6l5 5"/></svg>Back</a><a class="logo" href="/" aria-label="AssetVault, back to xan's home page"><svg width="27" height="27" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 2h30v27H2zM6 29h6v3H6zM22 29h6v3h-6z" fill="#d9381e"/><circle cx="18" cy="15.500" r="10.500" fill="#111113"/><path d="M4.800 9v4.500M4.800 17.500V22" stroke="#111113" stroke-width="2.400"/><path d="M18 15.5L18.00 7.50M18 15.5L24.93 19.50M18 15.5L11.07 19.50" stroke="#ededec" stroke-width="2.200" stroke-linecap="round"/><circle cx="18" cy="15.500" r="4" fill="#111113" stroke="#ededec" stroke-width="2.200"/></svg>AssetVault</a><button id="help" type="button">Help</button></header>
-<main><div class="desk"><div class="intro"><h1 id="title">Try it on first</h1><p class="lead" id="lead">AssetVault shows you a shirt on a body before you wear it. Paste an ID from Roblox and it shows up here, front and back.</p></div>
-<form id="form"><div class="seg" id="seg" role="group" aria-label="Item type"></div><input id="asset" aria-label="Item ID or link" autocomplete="off" spellcheck="false"><button class="hot" id="go">Load</button></form>
+<main><div class="desk"><div class="intro"><h1 id="title">Try it on first</h1><p class="lead" id="lead">AssetVault shows you a shirt on a body before you wear it. Paste an ID or a link from Roblox and it shows up here, front and back.</p></div>
+<form id="form"><div class="seg" id="seg" role="group" aria-label="Item type"></div><input id="asset" aria-label="Item ID or link" autocomplete="off" spellcheck="false"><button class="hot" id="go">Load</button></form><div id="get"></div>
 <p id="msg" role="status"></p><ol id="steps"></ol><div id="recent"></div></div>
 <section id="table" aria-label="Template"><div id="drop"><canvas id="sheet" width="585" height="559" role="img" aria-label="Flat clothing template with labelled panels"></canvas>
 <div class="tools"><button id="pick">Open template</button><div class="seg" id="wear" role="group" aria-label="Garment"><button data-w="shirt">Shirt</button><button data-w="pants">Pants</button></div><label><input type="checkbox" id="lines" checked>Outlines</label><button id="clear">Clear</button><button id="save" hidden>Save sheet</button><input type="file" id="file" hidden></div>
@@ -59,9 +60,9 @@ body{transition:background-color .5s,color .3s}
 <script>{
 const $=i=>document.getElementById(i),X=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
- clothing:{n:'Clothing',p:'Shirt or pants ID or link',h:'Try it on first',d:'AssetVault shows you a shirt on a body before you wear it. Paste an ID from Roblox and it shows up here, front and back.',o:'Open template',i:['This one’s just a sample','Open your own template, drop it on the page, or paste it. Files you open never leave your browser.']},
- audio:{n:'Audio',p:'Sound ID or link',h:'Hear the sound before you use it',d:'Paste an ID and I’ll give you the download link. Then open the file here to play it.',o:'Open sound',i:['No sound open yet','Once you’ve downloaded one, open it or drop it on the page to play it. It never leaves your browser.']},
- accessory:{n:'Accessory',p:'Item ID or link',h:'See what an accessory is made of',d:'Paste an ID and I’ll give you the download link. Then open the file here to list the mesh and texture IDs inside.',o:'Open accessory',i:['No accessory open yet','Once you’ve downloaded one, open it or drop it on the page to see what’s inside. It never leaves your browser.']}};
+ clothing:{n:'Clothing',p:'Shirt or pants ID or link',h:'Try it on first',d:'AssetVault shows you a shirt on a body before you wear it. Paste an ID or a link from Roblox and it shows up here, front and back.',o:'Open template',i:['This one’s just a sample','Open your own template, drop it on the page, or paste it. Files you open never leave your browser.']},
+ audio:{n:'Audio',p:'Sound ID or link',h:'Hear the sound before you use it',d:'Paste an ID or a link and press Download. Then open the file here to play it.',o:'Open sound',i:['No sound open yet','Once you’ve downloaded one, open it or drop it on the page to play it. It never leaves your browser.']},
+ accessory:{n:'Accessory',p:'Item ID or link',h:'See what an accessory is made of',d:'Paste an ID or a link and press Download. Then open the file here to list the mesh and texture IDs inside.',o:'Open accessory',i:['No accessory open yet','Once you’ve downloaded one, open it or drop it on the page to see what’s inside. It never leaves your browser.']}};
 const url=id=>'https://assetdelivery.roblox.com/v1/asset/?id='+id;
 let S={type:'clothing',text:'',id:'',wear:'shirt',recent:[]},img=null,snd='';
 try{S.recent=JSON.parse(localStorage.getItem('stitchcrate-recent')||'[]').filter(r=>T[r.type]&&/^\d+$/.test(r.id)).slice(0,6)}catch{}
@@ -69,26 +70,39 @@ const P=[['Chest',231,74,128,128],['Top',231,8,128,64],['Bottom',231,204,128,64]
 ['Left',19,355,64,128],['Back',85,355,64,128],['Right',151,355,64,128],['Front',217,355,64,128],['Top',217,289,64,64],['End',217,485,64,64],
 ['Front',308,355,64,128],['Left',374,355,64,128],['Back',440,355,64,128],['Right',506,355,64,128],['Top',308,289,64,64],['End',308,485,64,64]];
 const FILL=['#d9381e','#37373b','#37373b','#6d6d6e','#6d6d6e','#cfcec8'];
-function parse(t){t=t.trim();if(/\/bundles\//i.test(t))return{e:'That’s a bundle, so there are several items in it. Open one of them and paste that link.'};
- const m=t.match(/^(\d{1,20})$/)||t.match(/rbxassetid:\/\/(\d+)/i)||t.match(/[?&](?:id|assetId)=(\d+)/i)||t.match(/\/(?:catalog|library|asset|assets|marketplace|store|item)\/(?:[a-z]+\/)?(\d+)/i);
- return m?{id:m[1]}:{e:t?'I can’t find an ID in that. Paste the number, or the whole link from the item page.':'Paste an ID or a link first.'}}
+function parse(t){t=t.trim();if(!t)return{e:'Paste an ID or a link first.'};
+ try{if(/%[0-9a-f]{2}/i.test(t))t=decodeURIComponent(t)}catch{}
+ if(/\/bundles\//i.test(t))return{e:'That’s a bundle, so there are several items in it. Open one of them and paste that link.'};
+ if(/\/share(?:-links)?\/?\?|ro\.blox\.com/i.test(t))return{e:'That’s a share link, and the ID isn’t in it. Open it, then copy the address from the top of the item’s page.'};
+ const m=t.match(/^#?(\d{1,20})$/)||t.match(/rbxassetid:\/\/(\d{1,20})/i)||t.match(/[?&](?:id|assetId)=(\d{1,20})/i)||t.match(/\/(?:catalog|library|assets?|assetid|marketplace|store|items?|creations)\/(?:[a-z-]+\/){0,2}(\d{1,20})(?!\d)/i);
+ if(m)return{id:m[1]};
+ if(/\/(?:users|games|groups|communities|experiences)\//i.test(t))return{e:'That link isn’t for an item. Open the shirt, sound or accessory itself and paste that link.'};
+ return{e:'I can’t find an ID in that. Paste the number, or the whole link from the item page.'}}
+// Download button: shows as soon as the box holds a usable ID or link
+const DL='<svg width="16" height="17" viewBox="0 0 16 17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 1v10M3.500 6.800 8 11.300l4.500-4.500M1 15.500h14"/></svg><span></span>';
+let have=null,want='',busy='',shown='';
+const send=()=>{const a=document.createElement('a');a.href=have.url;a.download=have.name;document.body.append(a);a.click();a.remove()};
+function get(){const id=parse(S.text).id||'',c=S.type==='clothing',hide=!id||c&&S.manual&&S.id===id,key=hide?'':c?'c':S.type+id;
+ if(key!==shown){shown=key;$('get').innerHTML=hide?'':c?`<button type="button">${DL}</button>`:`<a class="btn" target="_blank" rel="noopener" href="${url(id)}">${DL}</a>`}
+ if(hide)return;const el=$('get').firstChild,wait=c&&busy===id&&want===id;el.setAttribute('aria-busy',wait);
+ el.lastChild.textContent=wait?'Getting it…':c?have?.id===id?'Download '+have.kind:'Download':S.type==='audio'?'Download sound':'Download accessory'}
 function steps(){const go=(id,l)=>`<a class="btn hot" target="_blank" rel="noopener" href="${url(id)}">${l}</a>`,op='<button data-open>Open it here</button>';
  if(!S.id||S.type==='clothing'&&!S.manual)return'';
  if(S.type==='clothing')return`<li><h3>Download the item file</h3><p>It’s tiny. All it does is point to the real image.</p>${go(S.id,'Download item file')}</li><li><h3>Open it here</h3><p>I’ll pull the image ID out and hand you the link.</p>${op}</li><li><h3>Try the template on</h3><p>Save the image, then open that too.</p><button data-open>Open template</button></li>`;
- const a=S.type==='audio';return`<li><h3>Download the ${a?'sound':'accessory'}</h3><p>Save it with the ending ${a?'.ogg':'.rbxm'}.</p>${go(S.id,a?'Download sound':'Download accessory')}</li><li><h3>${a?'Listen to it':'See what it uses'}</h3><p>${a?'Give it a play before you import it.':'You’ll get a list of the mesh and texture IDs inside.'}</p>${op}</li><li><h3>Bring it into Studio</h3><p>${a?'Import the .ogg with the Asset Manager.':'Drag the .rbxm into the Studio viewport.'}</p></li>`}
-function ui(){const k=T[S.type];if($('title').textContent!==k.h){$('title').textContent=k.h;$('lead').textContent=k.d}$('pick').textContent=k.o;if(resting)idle();$('go').textContent=S.type==='clothing'?'Load':'Get steps';$('seg').innerHTML=Object.keys(T).map(k=>`<button type="button" data-t="${k}" aria-pressed="${k===S.type}">${T[k].n}</button>`).join('');$('asset').placeholder=T[S.type].p;$('steps').innerHTML=steps();
+ const a=S.type==='audio';return`<li><h3>Download the ${a?'sound':'accessory'}</h3><p>Press the red button, then save it with the ending ${a?'.ogg':'.rbxm'}. If Roblox says access denied, sign in there first.</p></li><li><h3>${a?'Listen to it':'See what it uses'}</h3><p>${a?'Give it a play before you import it.':'You’ll get a list of the mesh and texture IDs inside.'}</p>${op}</li><li><h3>Bring it into Studio</h3><p>${a?'Import the .ogg with the Asset Manager.':'Drag the .rbxm into the Studio viewport.'}</p></li>`}
+function ui(){const k=T[S.type];if($('title').textContent!==k.h){$('title').textContent=k.h;$('lead').textContent=k.d}$('pick').textContent=k.o;if(resting)idle();$('go').textContent=S.type==='clothing'?'Load':'Get steps';$('seg').innerHTML=Object.keys(T).map(k=>`<button type="button" data-t="${k}" aria-pressed="${k===S.type}">${T[k].n}</button>`).join('');$('asset').placeholder=T[S.type].p;$('steps').innerHTML=steps();get();
  $('recent').innerHTML=S.recent.length?'<span>Recent</span>'+S.recent.map((r,i)=>`<button data-r="${i}">${T[r.type].n} ${X(r.id)}</button>`).join('')+'<button data-x>Clear list</button>':'';
  document.querySelectorAll('#wear button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===S.wear))}
 const keep=()=>{try{localStorage.setItem('stitchcrate-recent',JSON.stringify(S.recent))}catch{}};
 function run(){const r=parse(S.text);S.id=r.id||'';S.manual=false;$('msg').textContent=r.e||`${T[S.type].n} item ${r.id} is ready.`;if(r.id){S.recent=[{type:S.type,id:r.id},...S.recent.filter(x=>x.id!==r.id||x.type!==S.type)].slice(0,6);keep()}ui();if(r.id&&S.type==='clothing')load(r.id)}
 const API='https://stitchcrate-api.goldfredboi.workers.dev/clothing/';let turn=0,saved='';try{localStorage.removeItem('stitchcrate-passcode')}catch{}
-async function load(id){const me=++turn;
+async function load(id){const me=++turn;busy=id;get();
  $('msg').textContent='Loading clothing '+id+'…';let res,err='Couldn’t reach the server. Check your connection and try again.';
  try{res=await fetch(API+id);if(!res.ok)err=(await res.json()).error||err}catch{res=null}
- if(me!==turn)return;
+ if(me!==turn)return;busy='';
  if(res?.ok){try{const b=await res.blob(),t=(res.headers.get('X-Template-Id')||id).replace(/\D/g,''),g=res.headers.get('X-Garment');if(me!==turn)return;if(g==='shirt'||g==='pants')S.wear=g;const f=new File([b],'template-'+t+(b.type==='image/jpeg'?'.jpg':'.png'),{type:b.type});ui();await take(f);if(me!==turn)return;
-  if(saved)URL.revokeObjectURL(saved);saved=URL.createObjectURL(f);const a=document.createElement('a');a.className='btn';a.href=saved;a.download=f.name;a.textContent='Download image';$('found').append(a);$('msg').textContent='Clothing item '+id+' loaded.';return}catch{err='The image came through broken. Try again.'}}
- S.manual=true;$('msg').textContent=err+' You can still do it by hand:';ui()}
+  if(saved)URL.revokeObjectURL(saved);saved=URL.createObjectURL(f);have={id,url:saved,kind:S.wear,name:S.wear+'-'+id+(b.type==='image/jpeg'?'.jpg':'.png')};if(want===id)send();want='';get();$('msg').textContent='Clothing item '+id+' loaded.';return}catch{err='The image came through broken. Try again.'}}
+ want='';S.manual=true;$('msg').textContent=err+' You can still do it by hand:';ui()}
 const flat=document.createElement('canvas');flat.width=585;flat.height=559;
 let pale=false,skin='#a9a9ab';
 // reads the printed panels: how much is near black, and how light the clothing is overall (0 to 255)
@@ -123,7 +137,9 @@ function start(d){if(d&&T[d.type])S={...S,...d};$('asset').value=S.text;ui();if(
  $('rows').innerHTML=[['Chest and back',128,128],['Body sides',64,128],['Body top, bottom',128,64],['Limb sides',64,128],['Limb ends',64,64]].map(r=>`<div class="row"><span>${r[0]}</span><span><i style="width:${r[1]/1.28}%"></i>${r[1]} wide × ${r[2]} tall</span></div>`).join('');
  idle();sheet();document.fonts?.ready.then(sheet)}
 $('form').addEventListener('submit',e=>{e.preventDefault();S.text=$('asset').value;run()});
-$('asset').addEventListener('input',e=>{S.text=e.target.value});
+$('asset').addEventListener('input',e=>{S.text=e.target.value;get()});
+$('get').addEventListener('click',e=>{const el=e.target.closest('.btn,button');if(!el)return;const id=parse(S.text).id;if(S.type!=='clothing'){if(S.id!==id)run();return}
+ if(have?.id===id)return send();want=id;if(busy!==id)run();get()});
 $('seg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){S.type=b.dataset.t;ui();if(S.id)$('msg').textContent=`${T[S.type].n} item ${S.id} is ready.`;$('seg').querySelector(`[data-t=${S.type}]`).focus()}});
 $('recent').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if('x'in b.dataset){S.recent=[];keep();ui()}else{const r=S.recent[b.dataset.r];S.type=r.type;S.text=$('asset').value=r.id;run()}});
 $('steps').addEventListener('click',e=>{if(e.target.closest('[data-open]')){$('file').click()}});
