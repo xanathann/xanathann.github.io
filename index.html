@@ -28,7 +28,8 @@ body{margin:0;background:#0b0816;color:var(--ink);font:400 17px/1.5 Geist,"Segoe
 .glade{position:absolute;right:12%;top:calc(var(--h) + 8px);width:clamp(100px,11vw,158px);display:grid;gap:9px;justify-items:center}.glade i{display:block;height:3px;border-radius:3px;background:#e2d6ff;opacity:.5;animation:shim 3.4s ease-in-out infinite}.glade i:nth-child(2n){animation-delay:-1.3s}.glade i:nth-child(3n){animation-delay:-2.2s}@keyframes shim{50%{transform:scaleX(.45);opacity:.2}}
 #water{position:absolute;left:0;top:var(--h);width:100%;height:calc(100% - var(--h));-webkit-mask:linear-gradient(#000 45%,#0000 95%);mask:linear-gradient(#000 45%,#0000 95%)}
 #front{pointer-events:none;z-index:2}
-#next{position:fixed;inset:0;z-index:9;width:100%;height:100%;border:0;background:#0c0a14;transform:translateX(100%)}
+#next{position:fixed;inset:0;z-index:9;width:100%;height:100%;border:0;background:#0c0a14;box-shadow:0 -90px 90px #0c0a14;transform:translateY(120%)}
+.stop,.rope{transition:opacity .7s}.dive .stop,.dive .rope{opacity:0}
 .scene{overflow:visible;position:absolute;left:50%;width:var(--w);aspect-ratio:1200/800;transform:translateX(-50%);top:calc(var(--h) - var(--w) * .3667)}
 .word{font:700 460px Geist,"Segoe UI",sans-serif;letter-spacing:-.045em}
 .hero{display:flex;flex-direction:column}
@@ -108,10 +109,11 @@ const splash=(x,n,power,wide)=>{for(const d of drops){if(!n)break;if(d.life>0)co
 const once=(k,f)=>{if(!fired[k]){fired[k]=1;f()}};
 const go=()=>{if(!gone){gone=true;location.href=$('moon').href}};
 // shark leap: bursts out by the boat and rises until it hangs right over the name
-const RISE=.9,LEAP=1.75,SLIDE=3.5,BIG=1.32;
+const RISE=.9,LEAP=1.75,DIVE=3.9,BIG=1.32;
 const flight=k=>{const u=.5*(1-Math.pow(1-k,2.1)),x=mix(1110,-90,u),y=800-4*500*u*(1-u);return[x,y,Math.atan2(-2000*(1-2*u),-1200)]};
-// page slide: barely moves while the shark climbs, then carries it off as Stitchcrate arrives
-const slide=k=>{const a=Math.pow(k,3.4);return a/(a+Math.pow(1-k,1.6))};
+// dive: barely moves while the shark climbs, then sinks through the deep down to Stitchcrate
+const sink=k=>{const a=Math.pow(k,5);return a/(a+Math.pow(1-k,1.9))};
+const page=document.querySelector('main');let deep=0,off=0;
 function draw(now){
  const sec=now/1000,dt=Math.min(.05,(now-last)/1000||0);last=now;const t=start?(now-start)/1000:-1;
  let fish=null,tilt=Math.sin(sec*1.1)*1.3,lift=Math.sin(sec*1.5)*2.5,bx=BOB[0],by=BOB[1]+Math.sin(sec*1.7)*4,pull=0,aim=null,sag=16;
@@ -124,7 +126,7 @@ function draw(now){
    fish={x,y,a:a+wig*Math.PI/180};set($('fly'),'transform',`translate(${x} ${y}) rotate(${a*180/Math.PI+wig}) scale(${BIG} ${-BIG})`);
    const A=fish.a,mx=x+(Math.cos(A)*273+Math.sin(A)*25)*BIG,my=y+(Math.sin(A)*273-Math.cos(A)*25)*BIG;bx=mx;by=my;aim=[mx,Math.min(my,SEA)];pull=1;sag=0;
    const lean=clamp((t-RISE)/.3);tilt-=lean*7;lift+=lean*5;
-   const p=clamp((t-RISE)/SLIDE),m=slide(p)*100;document.querySelector('main').style.transform=`translateX(${-m}%)`;const n=$('next');if(n)n.style.transform=`translateX(${100-m}%)`;
+   const p=clamp((t-RISE)/DIVE);off=sink(p)*deep;page.style.transform=`translateY(${-off}px)`;const n=$('next');if(n)n.style.transform=`translateY(${deep-off}px)`;
    if(p>=1)go();
   }}
  set($('boat'),'transform',`translate(0 ${lift}) rotate(${tilt} 956 440)`);
@@ -137,7 +139,7 @@ function draw(now){
  set($('float'),'transform',`translate(${BOB[0]} ${start?by:by})`);set($('float'),'visibility',t>.62?'hidden':'visible');
  for(const d of drops)if(d.life>0){d.vy+=900*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;if(d.y>SEA+6&&d.vy>0)d.life=0;set(d.e,'visibility',d.life>0?'visible':'hidden');set(d.e,'cx',d.x);set(d.e,'cy',d.y);set(d.e,'r',d.r)}
  for(const g of rings)if(g.life>0){g.life-=dt*.8;const w=g.size*(1-g.life);set(g.e,'visibility',g.life>0?'visible':'hidden');set(g.e,'cx',g.x);set(g.e,'cy',SEA+18);set(g.e,'rx',10+w);set(g.e,'ry',3+w*.13);set(g.e,'opacity',Math.max(0,g.life))}
- chop=Math.max(0,chop-dt*.35);if(scrollY<innerHeight||still)water(sec,{tilt:q,lift,hx,hy,fish,pull});
+ chop=Math.max(0,chop-dt*.35);if(scrollY+off<innerHeight||still)water(sec,{tilt:q,lift,hx,hy,fish,pull});
  if(!still)requestAnimationFrame(draw)}
 // water: the scene is mirrored strip by strip, each strip shifted by passing waves
 const cv=$('water'),cx=cv.getContext('2d'),word=document.createElement('canvas'),mir=document.createElement('canvas'),TALL=190,DEEP=140;
@@ -174,6 +176,7 @@ addEventListener('resize',fit);document.fonts?.ready.then(fit);document.fonts?.l
 if(!still)setInterval(()=>{if(!start&&!document.hidden)ring(BOB[0],46)},2600);
 requestAnimationFrame(draw);
 $('moon').addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||still)return;e.preventDefault();if(start)return go();
- start=performance.now();const f=document.createElement('iframe');f.id='next';f.title='Stitchcrate';f.tabIndex=-1;f.src=$('moon').href;document.body.append(f)});
-addEventListener('pageshow',e=>{if(!e.persisted)return;start=0;fired={};gone=false;document.querySelector('main').style.transform='';chop=0;$('next')?.remove();set($('fly'),'visibility','hidden');set($('shade'),'opacity',0);for(const a of[...drops,...rings]){a.life=0;set(a.e,'visibility','hidden')}});
+ start=performance.now();deep=page.offsetHeight-scrollY;document.documentElement.classList.add('dive');const f=document.createElement('iframe');f.id='next';f.title='Stitchcrate';f.tabIndex=-1;f.src=$('moon').href;document.body.append(f)});
+for(const k of['wheel','touchmove'])addEventListener(k,e=>{if(start)e.preventDefault()},{passive:false});
+addEventListener('pageshow',e=>{if(!e.persisted)return;start=0;fired={};gone=false;page.style.transform='';off=0;document.documentElement.classList.remove('dive');chop=0;$('next')?.remove();set($('fly'),'visibility','hidden');set($('shade'),'opacity',0);for(const a of[...drops,...rings]){a.life=0;set(a.e,'visibility','hidden')}});
 }</script></body></html>
